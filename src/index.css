@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════
+   RAYSAHA — FotMob / EA FC Premium Tasarım Sistemi
+   ═══════════════════════════════════════════════ */
+
+:root {
+  /* Arkaplanlar */
+  --bg-primary:    #0F1419;
+  --bg-card:       #1A2332;
+  --bg-card-hover: #243044;
+  --bg-input:      #1E293B;
+  --bg-elevated:   #243044;
+
+  /* Kenarlıklar */
+  --border-subtle: #2D3748;
+  --border-card:   #1E293B;
+
+  /* Yeşil (saha / buton) */
+  --green-brand:   #0B3D2E;
+  --green-button:  #166534;
+  --green-hover:   #15803D;
+  --green-success: #22C55E;
+
+  /* Altın */
+  --gold:          #D4AF37;
+  --gold-light:    #F0D060;
+  --gold-dim:      #A87E20;
+  --gold-glow:     rgba(212,175,55,0.28);
+
+  /* Durum */
+  --red:    #EF4444;
+  --blue:   #3B82F6;
+  --yellow: #EAB308;
+
+  /* Metin */
+  --text-primary:   #FFFFFF;
+  --text-secondary: #94A3B8;
+  --text-tertiary:  #64748B;
+
+  /* Mevki */
+  --pos-kaleci:  #EAB308;
+  --pos-defans:  #3B82F6;
+  --pos-ortaSaha: #22C55E;
+  --pos-forvet:  #EF4444;
+
+  /* Radii */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+
+  /* Uyumluluk takma adları */
+  --txt-1: var(--text-primary);
+  --txt-2: var(--text-secondary);
+  --txt-3: var(--text-tertiary);
+  --bg-base:    var(--bg-primary);
+  --bg-surface: var(--bg-card);
+  --bg-card-h:  var(--bg-card-hover);
+  --border:     var(--border-subtle);
+  --border-s:   var(--border-subtle);
+  --border-green: var(--green-success);
+  --green:      var(--green-success);
+  --silver:     #94A3B8;
+  --silver-dim: #64748B;
+  --cl-blue:    var(--blue);
+}
+
+/* ── Reset ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h1,h2,h3,h4,h5,h6 {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-primary);
+}
+
+/* ── Scrollbar ─────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }
+
+/* ── Form Elemanları ───────────────────────────── */
+input, select, textarea {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-sm);
+  color: var(--text-primary);
+  padding: 10px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-glow);
+}
+input[type="color"]  { padding: 3px 5px; height: 40px; cursor: pointer; }
+input[type="range"]  { padding: 0; accent-color: var(--gold); border: none; background: none; box-shadow: none; }
+input[type="date"], input[type="time"] { color-scheme: dark; }
+select option { background: var(--bg-card); }
+button { cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+/* ── Kart ──────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--r-md);
+  transition: all 0.2s ease;
+  position: relative;
+}
+.card-hover:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-subtle);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* ── Butonlar ──────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--green-button), var(--green-hover));
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: var(--r-sm);
+  border: none;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  white-space: nowrap;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(22,101,52,0.3);
+  position: relative; overflow: hidden;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--green-hover), #16A34A);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(22,101,52,0.4);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--bg-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700; font-size: 14px;
+  padding: 10px 20px;
+  border-radius: var(--r-sm);
+  border: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  white-space: nowrap;
+  transition: all 0.2s;
+  box-shadow: 0 2px 12px rgba(212,175,55,0.3);
+}
+.btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(212,175,55,0.4);
+}
+.btn-gold:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500; font-size: 14px;
+  padding: 10px 20px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.btn-secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212,175,55,0.05);
+}
+.btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-danger {
+  background: rgba(239,68,68,0.1);
+  color: var(--red);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600; font-size: 14px;
+  padding: 10px 20px;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(239,68,68,0.2);
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: all 0.2s;
+}
+.btn-danger:hover {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
+
+/* ── Badge / Pill ──────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 600;
+  white-space: nowrap; letter-spacing: 0.2px;
+}
+.badge-kaleci  { background: rgba(234,179,8,0.15);  color: var(--yellow); border: 1px solid rgba(234,179,8,0.25);  }
+.badge-defans  { background: rgba(59,130,246,0.15); color: var(--blue);   border: 1px solid rgba(59,130,246,0.25); }
+.badge-ortaSaha{ background: rgba(34,197,94,0.15);  color: var(--green-success); border: 1px solid rgba(34,197,94,0.25); }
+.badge-forvet  { background: rgba(239,68,68,0.15);  color: var(--red);    border: 1px solid rgba(239,68,68,0.25);  }
+
+.durum-planlaniyor    { background: rgba(234,179,8,0.12);  color: var(--yellow); border: 1px solid rgba(234,179,8,0.22); }
+.durum-kadrolar_hazir { background: rgba(59,130,246,0.12); color: var(--blue);   border: 1px solid rgba(59,130,246,0.22); }
+.durum-oynandi        { background: rgba(34,197,94,0.12);  color: var(--green-success); border: 1px solid rgba(34,197,94,0.22); }
+
+/* ── Input Label ───────────────────────────────── */
+.input-label {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+/* ── Animasyonlar ──────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes spin   { to { transform: rotate(360deg); } }
+@keyframes pulse  { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+@keyframes toastIn  { from { transform: translateX(110%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: scale(0.95); } }
+@keyframes podiumUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes scaleIn  { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+@keyframes goldPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(212,175,55,0.4); }
+  50%     { box-shadow: 0 0 0 6px rgba(212,175,55,0); }
+}
+
+.toast-enter { animation: toastIn  0.35s cubic-bezier(0.16,1,0.3,1) forwards; }
+.toast-exit  { animation: toastOut 0.25s ease-in forwards; }
+.fade-in-up  { animation: fadeInUp 0.4s ease both; }
+.scale-in    { animation: scaleIn  0.2s ease both; }
+
+.podium-item { opacity: 0; animation: podiumUp 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+.gold-pulse { animation: goldPulse 2s ease infinite; }
+.podium-item:nth-child(1) { animation-delay: 0.1s; }
+.podium-item:nth-child(2) { animation-delay: 0.25s; }
+.podium-item:nth-child(3) { animation-delay: 0.4s; }
+
+/* ── Skeleton ──────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-elevated) 50%, var(--bg-card) 75%);
+  background-size: 1200px 100%;
+  animation: shimmer 1.8s infinite;
+  border-radius: var(--r-sm);
+}
+
+/* ── Divider ───────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+  border: none; margin: 8px 0;
+}
+
+/* ── Gradient metin ────────────────────────────── */
+.text-gold {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Stat sayacı ───────────────────────────────── */
+.stat-num {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* ── Mobil ─────────────────────────────────────── */
+@media (max-width: 1023px) { .page-content { padding-bottom: 80px; } }
+
+/* ── Hover aksiyon butonları ───────────────────── */
+.kart-aksiyonlar { opacity: 0; transition: opacity 0.2s; }
+@media (hover: none) { .kart-aksiyonlar { opacity: 1; } }
